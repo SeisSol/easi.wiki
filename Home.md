@@ -180,3 +180,4 @@ _linear_: Linear interpolation
 Includes another configuration file.
 ```YAML
 !Include <filename>
+```
