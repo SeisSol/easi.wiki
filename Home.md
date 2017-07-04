@@ -175,3 +175,8 @@ Interpolation methods:
 _lower_: Take the value of the lower (smaller) node  
 _upper_: Take the value of the upper (larger) node  
 _linear_: Linear interpolation
+
+## Include
+Includes another configuration file.
+```YAML
+!Include <filename>
