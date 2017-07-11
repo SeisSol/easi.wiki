@@ -133,7 +133,7 @@ __Codomain__: number of parameters
 ## FunctionModel
 Assigns a value using an ImpalaJIT function.
 ```YAML
-!ConstantModel
+!FunctionModel
 parameters:
   <parameter>: (<arguments>) { <function_body> }
   <parameter>: (<arguments>) { <function_body> }
