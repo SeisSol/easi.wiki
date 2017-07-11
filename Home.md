@@ -16,6 +16,11 @@ components:
   - <Component>
   - ...
 ```
+Alternative for composites with a single child:
+```YAML
+!ABSTRACT
+components: <Component>
+```
 
 Remark: Composites must of at least one child component.
 
