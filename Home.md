@@ -55,7 +55,7 @@ centre:
   <dimension>: <double>
   ...
 ```
-__Domain:__ _codomain_
+__Domain:__ _codomain_  
 __Codomain__: keys of centre
 
 ### GroupFilter
