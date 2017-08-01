@@ -222,8 +222,8 @@ inline void evaluate() {
 }
 };
 
-SELF_AWARE_STRUCT(Special, i1, i2, i3)
-SELF_AWARE_STRUCT(Special, o1, o2)
+SELF_AWARE_STRUCT(Special::in, i1, i2, i3)
+SELF_AWARE_STRUCT(Special::out, o1, o2)
 ```
 Register this file with the parser:
 ```C++
