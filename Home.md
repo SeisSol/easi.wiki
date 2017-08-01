@@ -218,7 +218,7 @@ out o;
 
 inline void evaluate() {
     o.o1 = exp(i.i1) + i.i2;
-    o.o2 = i.3 * o.o1;
+    o.o2 = i.i3 * o.o1;
 }
 };
 
