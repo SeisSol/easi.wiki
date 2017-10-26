@@ -1,8 +1,8 @@
 # easi components
 In the following is a list of all components currently available in easi.
 
-Every component has a domain m and a codomain n which can be thought of as a mapping $R^m \rightarrow R^n$.
-That is, a component accepts vectors in $R^m$ and passes vectors in $R^n$ to its child components (or as a result).  
+Every component has a domain m and a codomain n which can be thought of as a mapping *R<sup>m</sup>* &#8594; *R<sup>n</sup>*.
+That is, a component accepts vectors in *R<sup>m</sup>* and passes vectors in *R<sup>n</sup>* to its child components (or as a result).  
 The dimensions are labeled and a childs input dimensions must match its parent's output dimensions.
 
 # Composite components
