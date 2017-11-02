@@ -1,3 +1,28 @@
+# Summary of available components
+
+Composite components:
+
+Maps:
+[ConstantMap](#ConstantMap), 
+[IdentityMap](#IdentityMap), 
+[AffineMap](#AffineMap), 
+[PolynomialMap](#PolynomialMap), 
+[FunctionMap](#FunctionMap), 
+[ASAGI](#ASAGI), 
+[SCECFile](#SCECFile), 
+[EvalModel](#EvalModel) and 
+[SpecialMap](#SpecialMap)  
+Filter:
+[Any](#Any), 
+[AxisAlignedCuboidalDomainFilter](#AxisAlignedCuboidalDomainFilter), 
+[SphericalDomainFilter](#SphericalDomainFilter), 
+[GroupFilter](#GroupFilter) and 
+[Switch](#Switch)  
+
+Builders:
+[LayeredModel](#LayeredModel) and 
+[Include](#Include)
+
 # easi components
 In the following is a list of all components currently available in easi.
 
@@ -22,64 +47,21 @@ components: <Component>
 
 Remark: Composites must of at least one child component.
 
-## Filter
-Filters accept only a subsets of points and allows for the spatial partitioning of models.
-
-### Any
-Any mostly serves as a root node and accepts every point and every group.
-```YAML
-!Any
-```
-__Domain:__ _inherited_  
-__Codomain__: _domain_
-
-### AxisAlignedCuboidalDomainFilter
-Accepts only points inside an axis-aligned bounding box, i.e. when lx <= x <= ux and ly <= y <= uy and ...
-```YAML
-!AxisAlignedCuboidalDomainFilter
-limits:
-  <dimension>: [<double>, <double>] # [lx, ux]
-  <dimension>: [<double>, <double>] # [ly, uy]
-  ...
-```
-__Domain:__ _codomain_  
-__Codomain__: keys of limits
-
-### SphericalDomainFilter
-Accepts only points inside a sphere, i.e. when ||x-c|| <= r.
-```YAML
-!SphericalDomainFilter
-radius: <double>
-centre:
-  <dimension>: <double>
-  <dimension>: <double>
-  ...
-```
-__Domain:__ _codomain_  
-__Codomain__: keys of centre
-
-### GroupFilter
-Accepts only points belonging to a set of groups.
-```YAML
-!GroupFilter
-groups: [<int>,<int>,...]
-```
-__Domain:__ _inherited_  
-__Codomain__: _domain_
-
-### Switch
-Can be used to use select a component based on the requested parameters.
-```YAML
-!Switch
-[<parameter>,<parameter>,...]: <component>
-[<parameter>,<parameter>,...]: <component>
-...
-```
-__Domain:__ _inherited_  
-__Codomain__: _domain_
 
 ## Map
 Map allows to map coordinates from R^m to R^n.
+
+### ConstantMap
+Assigns a constant value, independent of position.
+```YAML
+!ConstantModel
+map:
+  <dimension>: <double>
+  <dimension>: <double>
+...
+```
+__Domain:__ _inherited_  
+__Codomain__: keys in map
 
 ### IdentityMap
 Does nothing in particular (same as !Any).
@@ -110,6 +92,19 @@ By convention, the input dimensions are ordered lexicographically (according to 
 _Example:_ Say we have a row in matrix which reads "p1: [a,b,c]", and a corresponding row in translation "p1: d". Furthermore, assume rho, mu, and lambda are the input dimensions.
 Then p1 = a * lambda + b * mu + c * rho + d.
 
+### PolynomialMap
+Assigns a value using a polynomial for every parameter.
+```YAML
+!PolynomialMap
+map:
+  #             x^n,      ...,        x,        1
+  <dimension>: [<double>, ..., <double>, <double>]
+  <dimension>: [<double>, ..., <double>, <double>]
+  ...
+```
+__Domain:__ _inherited_ but may only be a one dimension  
+__Codomain__: keys in map
+
 ### FunctionMap
 Implements a mapping described by an ImpalaJIT function.
 ```YAML
@@ -127,31 +122,6 @@ The <function_body> must an be ImpalaJIT function (without surrounding curly bra
 
 _Example_: Input dimensions are x,y,z.
 Then "p1: return x * y * z;" yields p1 = x * y * z. (Note: Don't forget the return statement.)
-
-### ConstantMap
-Assigns a constant value, independent of position.
-```YAML
-!ConstantModel
-map:
-  <dimension>: <double>
-  <dimension>: <double>
-...
-```
-__Domain:__ _inherited_  
-__Codomain__: keys in map
-
-### PolynomialMap
-Assigns a value using a polynomial for every parameter.
-```YAML
-!PolynomialMap
-map:
-  #             x^n,      ...,        x,        1
-  <dimension>: [<double>, ..., <double>, <double>]
-  <dimension>: [<double>, ..., <double>, <double>]
-  ...
-```
-__Domain:__ _inherited_ but may only be a one dimension  
-__Codomain__: keys in map
 
 ### ASAGI
 Looks up values using ASAGI (with trilinear interpolation).
@@ -237,6 +207,62 @@ constants:
   i2: 3.0
 ```
 The domain of !Special is now i1, i3 and the codomain is o1, o2. i2 is constant the has the value 3.
+
+## Filter
+Filters accept only a subsets of points and allows for the spatial partitioning of models.
+
+### Any
+Any mostly serves as a root node and accepts every point and every group.
+```YAML
+!Any
+```
+__Domain:__ _inherited_  
+__Codomain__: _domain_
+
+### AxisAlignedCuboidalDomainFilter
+Accepts only points inside an axis-aligned bounding box, i.e. when lx <= x <= ux and ly <= y <= uy and ...
+```YAML
+!AxisAlignedCuboidalDomainFilter
+limits:
+  <dimension>: [<double>, <double>] # [lx, ux]
+  <dimension>: [<double>, <double>] # [ly, uy]
+  ...
+```
+__Domain:__ _codomain_  
+__Codomain__: keys of limits
+
+### SphericalDomainFilter
+Accepts only points inside a sphere, i.e. when ||x-c|| <= r.
+```YAML
+!SphericalDomainFilter
+radius: <double>
+centre:
+  <dimension>: <double>
+  <dimension>: <double>
+  ...
+```
+__Domain:__ _codomain_  
+__Codomain__: keys of centre
+
+### GroupFilter
+Accepts only points belonging to a set of groups.
+```YAML
+!GroupFilter
+groups: [<int>,<int>,...]
+```
+__Domain:__ _inherited_  
+__Codomain__: _domain_
+
+### Switch
+Can be used to use select a component based on the requested parameters.
+```YAML
+!Switch
+[<parameter>,<parameter>,...]: <component>
+[<parameter>,<parameter>,...]: <component>
+...
+```
+__Domain:__ _inherited_  
+__Codomain__: _domain_
 
 # Builders
 Builders are not components by itself, but build a subtree using available components.
