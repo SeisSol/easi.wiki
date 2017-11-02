@@ -38,7 +38,9 @@ components:
   - <Component>
   - <Component>
   - ...
-```
+```  
+[example](https://github.com/SeisSol/easi/blob/master/examples/1_groups.yaml)  
+
 Alternative for composites with a single child:
 ```YAML
 !ABSTRACT
@@ -61,7 +63,8 @@ map:
 ...
 ```
 __Domain:__ _inherited_  
-__Codomain__: keys in map
+__Codomain__: keys in map  
+[example](https://github.com/SeisSol/easi/blob/master/examples/0_constant.yaml)
 
 ### IdentityMap
 Does nothing in particular (same as !Any).
@@ -90,8 +93,8 @@ __Codomain__: keys of matrix / translation
 By convention, the input dimensions are ordered lexicographically (according to the ASCII code, i.e. first 0-9, then A-Z, and then a-z), hence the first entry in a matrix row corresponds to the the first input dimension in  lexicographical order.
 
 _Example:_ Say we have a row in matrix which reads "p1: [a,b,c]", and a corresponding row in translation "p1: d". Furthermore, assume rho, mu, and lambda are the input dimensions.
-Then p1 = a * lambda + b * mu + c * rho + d.
-
+Then p1 = a * lambda + b * mu + c * rho + d.  
+[example](https://github.com/SeisSol/easi/blob/master/examples/3_layered_linear.yaml)
 ### PolynomialMap
 Assigns a value using a polynomial for every parameter.
 ```YAML
@@ -103,7 +106,8 @@ map:
   ...
 ```
 __Domain:__ _inherited_ but may only be a one dimension  
-__Codomain__: keys in map
+__Codomain__: keys in map  
+[example](https://github.com/SeisSol/easi/blob/master/examples/62_landers.yaml#L35)  
 
 ### FunctionMap
 Implements a mapping described by an ImpalaJIT function.
@@ -121,7 +125,8 @@ __Codomain__: keys in map
 The <function_body> must an be ImpalaJIT function (without surrounding curly braces). The function gets passed all input dimensions automatically. 
 
 _Example_: Input dimensions are x,y,z.
-Then "p1: return x * y * z;" yields p1 = x * y * z. (Note: Don't forget the return statement.)
+Then "p1: return x * y * z;" yields p1 = x * y * z. (Note: Don't forget the return statement.)  
+[example](https://github.com/SeisSol/easi/blob/master/examples/5_function.yaml)
 
 ### ASAGI
 Looks up values using ASAGI (with trilinear interpolation).
@@ -136,7 +141,8 @@ __Codomain__: keys in parameters
 
 _file:_ Path to a NetCDF file that is compatible with ASAGI  
 _parameters:_ Parameters supplied by ASAGI in order of appearance in the NetCDF file
-_var:_ The NetCDF variable which holds the data (default: data)
+_var:_ The NetCDF variable which holds the data (default: data)  
+[example](https://github.com/SeisSol/easi/blob/master/examples/101_asagi.yaml)
 
 ### SCECFile
 Looks up fault parameters in SCEC stress file (as in http://scecdata.usc.edu/cvws/download/tpv16/TPV16_17_Description_v03.pdf).
@@ -147,7 +153,8 @@ file: <string>
 __Domain:__ _inherited_, must be 2D  
 __Codomain__: cohesion, d_c, forced_rupture_time, mu_d, mu_s, s_dip, s_normal, s_strike
 
-_file:_ Path to a SCEC stress file
+_file:_ Path to a SCEC stress file  
+[example](https://github.com/SeisSol/easi/blob/master/examples/f_16_scec.yaml#L8)  
 
 ### EvalModel
 Provides values by evaluating another easi tree.
@@ -157,7 +164,8 @@ parameters: [<parameter>,<parameter>,...]
 model: <component>
 ```
 __Domain:__ _inherited_  
-__Codomain__: keys of parameters
+__Codomain__: keys of parameters  
+[example](https://github.com/SeisSol/easi/blob/9e93f35fbacc950d00534643c59a64dff306a381/examples/120_initial_stress.yaml#L19)  
 
 ### SpecialMap
 Evaluates application-defined special functions.
@@ -217,7 +225,8 @@ Any mostly serves as a root node and accepts every point and every group.
 !Any
 ```
 __Domain:__ _inherited_  
-__Codomain__: _domain_
+__Codomain__: _domain_  
+[example](https://github.com/SeisSol/easi/blob/3f5783097808c486962fe8fa253f7738db3cfacb/examples/1_groups.yaml#L1)  
 
 ### AxisAlignedCuboidalDomainFilter
 Accepts only points inside an axis-aligned bounding box, i.e. when lx <= x <= ux and ly <= y <= uy and ...
@@ -229,7 +238,8 @@ limits:
   ...
 ```
 __Domain:__ _codomain_  
-__Codomain__: keys of limits
+__Codomain__: keys of limits  
+[example](https://github.com/SeisSol/easi/blob/master/examples/f_103_scec.yaml#L28)  
 
 ### SphericalDomainFilter
 Accepts only points inside a sphere, i.e. when ||x-c|| <= r.
@@ -251,7 +261,8 @@ Accepts only points belonging to a set of groups.
 groups: [<int>,<int>,...]
 ```
 __Domain:__ _inherited_  
-__Codomain__: _domain_
+__Codomain__: _domain_  
+[example](https://github.com/SeisSol/easi/blob/master/examples/120_sumatra.yaml#L7)  
 
 ### Switch
 Can be used to use select a component based on the requested parameters.
@@ -262,7 +273,8 @@ Can be used to use select a component based on the requested parameters.
 ...
 ```
 __Domain:__ _inherited_  
-__Codomain__: _domain_
+__Codomain__: _domain_  
+[example](https://github.com/SeisSol/easi/blob/master/examples/120_sumatra.yaml#L1)  
 
 # Builders
 Builders are not components by itself, but build a subtree using available components.
@@ -285,10 +297,12 @@ __Codomain__: length of coefficients sequence
 Interpolation methods:  
 _lower_: Take the value of the lower (smaller) node  
 _upper_: Take the value of the upper (larger) node  
-_linear_: Linear interpolation
+_linear_: Linear interpolation  
+[example](https://github.com/SeisSol/easi/blob/master/examples/3_layered_linear.yaml)
 
 ## Include
 Includes another configuration file.
 ```YAML
 !Include <filename>
-```
+```  
+[example](https://github.com/SeisSol/easi/blob/master/examples/f_120_sumatra.yaml#L24)
