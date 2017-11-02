@@ -3,25 +3,25 @@
 Composite components:
 
 Maps:
-[ConstantMap](#ConstantMap), 
-[IdentityMap](#IdentityMap), 
-[AffineMap](#AffineMap), 
-[PolynomialMap](#PolynomialMap), 
-[FunctionMap](#FunctionMap), 
-[ASAGI](#ASAGI), 
-[SCECFile](#SCECFile), 
-[EvalModel](#EvalModel) and 
-[SpecialMap](#SpecialMap)  
+[ConstantMap](#constantmap), 
+[IdentityMap](#identitymap), 
+[AffineMap](#affinemap), 
+[PolynomialMap](#polynomialmap), 
+[FunctionMap](#functionmap), 
+[ASAGI](#asagi), 
+[SCECFile](#scecfile), 
+[EvalModel](#evalmodel) and 
+[SpecialMap](#specialmap)  
 Filter:
 [Any](#Any), 
-[AxisAlignedCuboidalDomainFilter](#AxisAlignedCuboidalDomainFilter), 
-[SphericalDomainFilter](#SphericalDomainFilter), 
-[GroupFilter](#GroupFilter) and 
-[Switch](#Switch)  
+[AxisAlignedCuboidalDomainFilter](#axisalignedcuboidaldomainfilter), 
+[SphericalDomainFilter](#sphericaldomainfilter), 
+[GroupFilter](#groupfilter) and 
+[Switch](#switch)  
 
 Builders:
-[LayeredModel](#LayeredModel) and 
-[Include](#Include)
+[LayeredModel](#layeredmodel) and 
+[Include](#include)
 
 # easi components
 In the following is a list of all components currently available in easi.
