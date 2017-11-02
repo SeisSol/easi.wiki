@@ -126,8 +126,8 @@ The <function_body> must an be ImpalaJIT function (without surrounding curly bra
 
 _Example_: Input dimensions are x,y,z.
 Then "p1: return x * y * z;" yields p1 = x * y * z. (Note: Don't forget the return statement.)  
-[example](https://github.com/SeisSol/easi/blob/master/examples/5_function.yaml)
-
+[example](https://github.com/SeisSol/easi/blob/master/examples/5_function.yaml)  
+_Known issues_: some c statements are not recognized by ImpalaJIT. In particular, the comment statements (// or /* */), the exponential notation (use pow(10.,3.) instead of 1e3), and the 'else if' test (use else { if () {}}).
 ### ASAGI
 Looks up values using ASAGI (with trilinear interpolation).
 ```YAML
