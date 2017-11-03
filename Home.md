@@ -1,8 +1,6 @@
 # Summary of available components
 
-Composite components:
-
-Maps:
+Maps: 
 [ConstantMap](#constantmap), 
 [IdentityMap](#identitymap), 
 [AffineMap](#affinemap), 
@@ -18,10 +16,16 @@ Filter:
 [SphericalDomainFilter](#sphericaldomainfilter), 
 [GroupFilter](#groupfilter) and 
 [Switch](#switch)  
-
 Builders:
 [LayeredModel](#layeredmodel) and 
 [Include](#include)
+
+# Glossary
+__Domain and codomain__: The set of all permitted inputs to a given function is called the domain of the function, while the set of permissible outputs is called the codomain.  
+__Map__: a map is a function transforming an input into an output.  
+__Filter__: A filter is a boolean function which either accepts or rejects points of the domain.  
+__Composite components__: a single instance of such component can be manipulated in the same way as a group of them. Basically, it means that several components can be plugged to process a chain of operations. Maps and filters are both composites.
+
 
 # easi components
 In the following is a list of all components currently available in easi.
