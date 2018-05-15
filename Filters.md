@@ -55,4 +55,8 @@ Can be used to use select a component based on the requested parameters.
 ```
 __Domain:__ _inherited_  
 __Codomain__: _domain_  
-[example](https://github.com/SeisSol/easi/blob/master/examples/120_sumatra.yaml#L1)  
+
+If all parameters to be defined in a file can be defined using the same mapping, then no "!Switch" is required ([example](https://github.com/SeisSol/easi/blob/master/examples/0_constant.yaml)).  
+On the other hand, if the parameters are not defined using the same mapping, the file will start with a "!Switch". This is the case in this 
+[file](https://github.com/SeisSol/easi/blob/master/examples/120_sumatra.yaml#L1):  
+[mu_d, mu_s, d_c] are defined using a "!ConstantMap" and [cohesion, forced_rupture_time] using a "!FunctionMap".  
