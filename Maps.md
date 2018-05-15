@@ -112,7 +112,8 @@ model: <component>
 ```
 __Domain:__ _inherited_  
 __Codomain__: keys of parameters  
-[example](https://github.com/SeisSol/easi/blob/9e93f35fbacc950d00534643c59a64dff306a381/examples/120_initial_stress.yaml#L19)  
+[example](https://github.com/SeisSol/easi/blob/9e93f35fbacc950d00534643c59a64dff306a381/examples/120_initial_stress.yaml#L19): [b_xx, b_yy, b_zz, b_xy, b_yz, b_xz] are defined through the component "!STRESS_STR_DIP_SLIP_AM", which depends itself on several parameters (mu_d, mu_s, etc).
+One of these parameter "strike" is set to vary spatially through an "!AffineMap". "!EvalModel" allows to evaluate this intermediate variable before executing the "!STRESS_STR_DIP_SLIP_AM" component.
 
 # SpecialMap
 Evaluates application-defined special functions.
