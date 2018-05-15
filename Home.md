@@ -2,14 +2,14 @@
 
 Maps: 
 [ConstantMap](https://github.com/SeisSol/easi/wiki/Maps#constantmap), 
-[IdentityMap](https://github.com/SeisSol/easi/wiki/Maps##identitymap), 
-[AffineMap](https://github.com/SeisSol/easi/wiki/Maps##affinemap), 
-[PolynomialMap](https://github.com/SeisSol/easi/wiki/Maps##polynomialmap), 
-[FunctionMap](https://github.com/SeisSol/easi/wiki/Maps##functionmap), 
-[ASAGI](https://github.com/SeisSol/easi/wiki/Maps##asagi), 
-[SCECFile](https://github.com/SeisSol/easi/wiki/Maps##scecfile), 
-[EvalModel](https://github.com/SeisSol/easi/wiki/Maps##evalmodel) and 
-[SpecialMap](https://github.com/SeisSol/easi/wiki/Maps##specialmap)  
+[IdentityMap](https://github.com/SeisSol/easi/wiki/Maps#identitymap), 
+[AffineMap](https://github.com/SeisSol/easi/wiki/Maps#affinemap), 
+[PolynomialMap](https://github.com/SeisSol/easi/wiki/Maps#polynomialmap), 
+[FunctionMap](https://github.com/SeisSol/easi/wiki/Maps#functionmap), 
+[ASAGI](https://github.com/SeisSol/easi/wiki/Maps#asagi), 
+[SCECFile](https://github.com/SeisSol/easi/wiki/Maps#scecfile), 
+[EvalModel](https://github.com/SeisSol/easi/wiki/Maps#evalmodel) and 
+[SpecialMap](https://github.com/SeisSol/easi/wiki/Maps#specialmap)  
 Filter:
 [Any](https://github.com/SeisSol/easi/wiki/Filters#Any), 
 [AxisAlignedCuboidalDomainFilter](https://github.com/SeisSol/easi/wiki/Filters#axisalignedcuboidaldomainfilter), 
