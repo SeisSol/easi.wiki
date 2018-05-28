@@ -109,6 +109,9 @@ Provides values by evaluating another easi tree.
 !EvalModel
 parameters: [<parameter>,<parameter>,...]
 model: <component>
+(...) here are calculated the parameters
+components: <component>
+(...) here are calculated the outputs of EvalModel as a function of the parameters calculated above
 ```
 __Domain:__ _inherited_  
 __Codomain__: keys of parameters  
