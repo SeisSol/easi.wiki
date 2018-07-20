@@ -3,7 +3,7 @@ a map allows to map coordinates from R^m to R^n.
 # ConstantMap
 Assigns a constant value, independent of position.
 ```YAML
-!ConstantModel
+!ConstantMap
 map:
   <dimension>: <double>
   <dimension>: <double>
