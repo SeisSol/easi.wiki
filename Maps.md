@@ -120,7 +120,7 @@ One of these parameter "strike" is set to vary spatially through an "!AffineMap"
 
 # OptimalStress
 
-This function allows computing the stress which would result in faulting in the rake direction on the optimally oriented plane defined by strike and dip angles (this can be only a virtual plane if such optimal orientation does not correspond to any segment of the fault system). The principal stress magnitudes are prescribed by the relative prestress ratio R (R=1/(1+S)), the effective confining stress (effectiveConfiningStress) and the stress shape ratio s2ratio = (s2-s3)/(s1-s3), where s1>s2>S3 are the principal stress magnitudes, following the procedure described in Ulrich et al. (2018),methods section A6. To prescribe R, static and dynamic friction (mu_s and mu_d) as well as cohesion are required.
+This function allows computing the stress which would result in faulting in the rake direction on the optimally oriented plane defined by strike and dip angles (this can be only a virtual plane if such optimal orientation does not correspond to any segment of the fault system). The principal stress magnitudes are prescribed by the relative prestress ratio R (R=1/(1+S)), the effective confining stress (effectiveConfiningStress = tr(sii)/3) and the stress shape ratio s2ratio = (s2-s3)/(s1-s3), where s1>s2>S3 are the principal stress magnitudes, following the procedure described in Ulrich et al. (2018),methods section A6. To prescribe R, static and dynamic friction (mu_s and mu_d) as well as cohesion are required.
 
 
 ```YAML
@@ -138,6 +138,28 @@ This function allows computing the stress which would result in faulting in the 
 __Domain:__ _inherited_  
 __Codomain__: stress components (s_xx, s_yy, s_zz, s_xy, s_yz and s_xz)
 
+
+# STRESS_STR_DIP_SLIP_AM (deprecated)
+
+This routine is now replaced by the more complete and exact 'OptimalStress' routine.
+It is nevertheless preserved in the code for being able to run the exact setup we use for the Sumatra SC paper (Upoff et al., 2017). It is mostly similar with the 'OptimalStress' routine, but instead of a rake parameter, the direction of slip can only be pure strike-slip and pure dip-slip faulting (depending on the parameter DipSlipFaulting). In this routine the  s_zz component of the stress tensor is prescribed (and not the confining stress tr(sii)/3) as in 'OptimalStress'.
+
+```YAML
+    components: !STRESS_STR_DIP_SLIP_AM
+      constants:
+        mu_d:      <double>
+        mu_s:      <double>
+        strike:    <double>
+        dip:       <double>
+        DipSlipFaulting: <double> (0 or 1)
+        cohesion:  <double>
+        s2ratio:   <double>
+```
+
+__Domain:__ _inherited_  
+__Codomain__: stress components (s_xx, s_yy, s_zz, s_xy, s_yz and s_xz)
+
+[example](https://github.com/SeisSol/easi/blob/9e93f35fbacc950d00534643c59a64dff306a381/examples/120_initial_stress.yaml#L44)
 
 # SpecialMap
 Evaluates application-defined special functions.
