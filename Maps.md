@@ -118,6 +118,27 @@ __Codomain__: keys of parameters
 [example](https://github.com/SeisSol/easi/blob/9e93f35fbacc950d00534643c59a64dff306a381/examples/120_initial_stress.yaml#L19): [b_xx, b_yy, b_zz, b_xy, b_yz, b_xz] are defined through the component "!STRESS_STR_DIP_SLIP_AM", which depends itself on several parameters (mu_d, mu_s, etc).
 One of these parameter "strike" is set to vary spatially through an "!AffineMap". "!EvalModel" allows to evaluate this intermediate variable before executing the "!STRESS_STR_DIP_SLIP_AM" component.
 
+# OptimalStress
+
+This function allows computing the stress which would result in faulting in the rake direction on the optimally oriented plane defined by strike and dip angles (this can be only a virtual plane if such optimal orientation does not correspond to any segment of the fault system). The principal stress magnitudes are prescribed by the relative prestress ratio R (R=1/(1+S)), the effective confining stress (effectiveConfiningStress) and the stress shape ratio s2ratio = (s2-s3)/(s1-s3), where s1>s2>S3 are the principal stress magnitudes, following the procedure described in Ulrich et al. (2018),methods section A6. To prescribe R, static and dynamic friction (mu_s and mu_d) as well as cohesion are required.
+
+
+```YAML
+    components: !OptimalStress
+      constants:
+        mu_d:      <double>
+        mu_s:      <double>
+        strike:    <double>
+        dip:       <double>
+        rake:      <double>
+        cohesion:  <double>
+        s2ratio:   <double>
+```
+
+__Domain:__ _inherited_  
+__Codomain__: stress components (s_xx, s_yy, s_zz, s_xy, s_yz and s_xz)
+
+
 # SpecialMap
 Evaluates application-defined special functions.
 ```YAML
